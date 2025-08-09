@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Puthal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyB_Dm3sWb-C52LkzCfP2Fvq349yP7uvzPA",
+        authDomain: "authentication-da45d.firebaseapp.com",
+        projectId: "authentication-da45d",
+        storageBucket: "authentication-da45d.appspot.com",
+        messagingSenderId: "1002049123229",
+        appId: "1:1002049123229:web:2502bd482a935230583574"
+      };
+      firebase.initializeApp(firebaseConfig);
+    </script>
+    <style>
+        .section-padding {
+            padding: 40px 60px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mission-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        .mission-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 3rem;
+            justify-content: center;
+        }
+        .timeline-grid, .team-grid, .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .timeline-card, .team-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 25px;
+            color: #1166a7;
+            box-shadow: 0 2px 8px rgba(17,102,167,0.08);
+            height: 100%;
+        }
+        .timeline-card h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .team-card .initials {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #eaf4fb;
+            color: #1166a7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+        .impact-grid {
+            text-align: center;
+        }
+        .impact-metric h3 {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        .typing-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.2em;
+            background-color: #1166a7;
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        @media (max-width: 900px) {
+            .section-padding { padding: 30px 20px; }
+            .mission-section { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">💟puthal</div>
+        <nav>
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="features.html" class="nav-link">Features</a>
+            <a href="joinus.html" class="nav-link">Join us</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="#" id="authBtn" class="nav-link" style="border:1px solid #1166a7; border-radius:6px; padding:6px 16px;">Login</a>
+        </nav>
+    </header>
+    <main>
+        <section class="here text-center" style="flex-direction: column;">
+             <h1 id="main-heading" class="text-4xl font-bold"></h1>
+             <p class="mt-4 text-lg">Transforming Mental Health Care Through Innovation</p>
+        </section>
+        <section class="section-padding">
+            <div class="mission-section">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4" style="color: #1166a7;">Our Mission</h2>
+                    <p>At Puthal, we believe that mental health should be accessible, personalized, and effective for everyone. Our mission is to break down barriers to mental health care by leveraging cutting-edge technology to create solutions that truly understand and respond to individual needs. We're committed to creating a world where seeking help for mental health is as natural and straightforward as taking care of your physical health.</p>
+                </div>
+                <div class="mission-icons">
+                    <span>🧠</span>
+                    <span>💜</span>
+                    <span>🌱</span>
+                </div>
+            </div>
+        </section>
+        <section class="section-padding" style="background-color: #eaf4fb;">
+            <h2 class="text-3xl font-bold text-center mb-8" style="color: #1166a7;">Our Story</h2>
+            <div id="timeline-container" class="timeline-grid"></div>
+        </section>
+        <section class="features">
+             <div class="feature">
+                <div class="icon">🔒</div>
+                <h3>Privacy First</h3>
+                <p>Your mental health data is sensitive, and we treat it with the highest level of security and confidentiality.</p>
+            </div>
+            <div class="feature">
+                <div class="icon">🎯</div>
+                <h3>Personalized Care</h3>
+                <p>Every individual is unique, and so should be their mental health journey. We provide tailored solutions for each user.</p>
+            </div>
+            <div class="feature">
+                <div class="icon">🤝</div>
+                <h3>Human Connection</h3>
+                <p>While we leverage technology, we never forget the importance of human empathy and professional guidance.</p>
+            </div>
+            <div class="feature">
+                <div class="icon">📈</div>
+                <h3>Evidence-Based</h3>
+                <p>All our methods and recommendations are grounded in scientific research and proven therapeutic approaches.</p>
+            </div>
+        </section>
+        <section class="section-padding" style="background-color: #eaf4fb;">
+            <h2 class="text-3xl font-bold text-center mb-8" style="color: #1166a7;">Meet Our Team</h2>
+            <div id="team-container" class="team-grid"></div>
+        </section>
+        <section class="section-padding">
+            <h2 class="text-3xl font-bold text-center mb-8" style="color: #1166a7;">Our Impact</h2>
+            <div id="impact-container" class="impact-grid"></div>
+        </section>
+    </main>
+    <script>
+    const authBtn = document.getElementById('authBtn');
+    firebase.auth().onAuthStateChanged(function(user) {
+        if (user) {
+            authBtn.textContent = "Logout";
+            authBtn.onclick = function(e) {
+                e.preventDefault();
+                firebase.auth().signOut().then(function() {
+                    location.reload();
+                });
+            };
+        } else {
+            authBtn.textContent = "Login";
+            authBtn.onclick = function(e) {
+                e.preventDefault();
+                window.location.href = "login.html";
+            };
+        }
+    });
+
+    const timelineData = [
+        { year: 2022, title: "The Beginning", description: "Puthal started as a small project in a university dorm room, born from a shared passion for mental health advocacy and technology. Our founders noticed a gap in accessible, user-friendly mental wellness tools." },
+        { year: 2023, title: "Idea to Reality", description: "Fueled by coffee and a desire to make a difference, the team developed the first prototype. It was simple, focusing on mood tracking and guided breathing, but it was a start." },
+        { year: 2024, title: "Community Growth", description: "Word began to spread. With feedback from our first users, we added features like journaling and community support, growing Puthal into the comprehensive platform it is today." },
+        { year: "2025+", title: "Future Vision", description: "We continue to innovate, driven by the belief that everyone deserves to feel their best. Our journey is ongoing, and we're excited to keep building a healthier future, together." }
+    ];
+
+    const teamData = [
+        { initials: "AV", name: "Aarav Verma", role: "Lead Psychologist", bio: "A clinical psychologist with a decade of experience in cognitive behavioral therapy and a passion for digital mental health solutions." },
+        { initials: "IS", name: "Isha Sharma", role: "Lead Developer & Co-Founder", bio: "An experienced software engineer from the Indian tech scene, specializing in AI and building scalable, user-centric applications." },
+        { initials: "RJ", name: "Rohan Joshi", role: "Head of Product", bio: "A product visionary focused on creating intuitive and impactful user experiences that make mental wellness accessible to all." },
+        { initials: "PK", name: "Priya Kumar", role: "Community Manager", bio: "A dedicated community builder, fostering a safe and supportive environment for all Puthal users to connect and grow." }
+    ];
+
+    const impactData = [
+        { value: 75000, label: "Lives Touched" },
+        { value: 92, label: "Positive Feedback", suffix: "%" },
+        { value: 3000000, label: "Wellness Activities Logged" },
+        { value: 1000, label: "Supportive Communities", suffix: "+" }
+    ];
+
+    function renderTimeline() {
+        const container = document.getElementById('timeline-container');
+        container.innerHTML = timelineData.map(item => `
+            <div class="timeline-card">
+                <h3>${item.title} - ${item.year}</h3>
+                <p>${item.description}</p>
+            </div>
+        `).join('');
+    }
+
+    function renderTeam() {
+        const container = document.getElementById('team-container');
+        container.innerHTML = teamData.map(member => `
+            <div class="team-card text-center">
+                <div class="initials">${member.initials}</div>
+                <h3 class="font-bold">${member.name}</h3>
+                <p class="font-semibold text-sm mb-2">${member.role}</p>
+                <p class="text-sm">${member.bio}</p>
+            </div>
+        `).join('');
+    }
+
+    function renderImpact() {
+        const container = document.getElementById('impact-container');
+        container.innerHTML = impactData.map(metric => `
+            <div class="impact-metric">
+                <h3 data-target="${metric.value}" class="counter">0</h3>
+                <p>${metric.label}</p>
+            </div>
+        `).join('');
+    }
+
+    function typeHeading() {
+        const headingElement = document.getElementById('main-heading');
+        const text = "About Puthal";
+        let i = 0;
+        headingElement.innerHTML = '<span class="typing-cursor"></span>';
+        function type() {
+            if (i < text.length) {
+                headingElement.innerHTML = text.substring(0, i + 1) + '<span class="typing-cursor"></span>';
+                i++;
+                setTimeout(type, 100);
+            } else {
+                 headingElement.innerHTML = text;
+            }
+        }
+        type();
+    }
+
+    function animateCounters() {
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText.replace(/,/g, '');
+                const inc = target / speed;
+                if (count < target) {
+                    const newCount = Math.ceil(count + inc);
+                    if (target > 1000) {
+                         counter.innerText = newCount.toLocaleString('en-IN');
+                    } else {
+                         counter.innerText = newCount;
+                    }
+                    setTimeout(updateCount, 1);
+                } else {
+                    let finalVal = target.toLocaleString('en-IN');
+                    const metric = impactData.find(m => m.value === target);
+                    if(metric.suffix) finalVal += metric.suffix;
+                    counter.innerText = finalVal;
+                }
+            };
+            updateCount();
+        });
+    }
+
+    const impactSection = document.getElementById('impact-container');
+    let hasAnimated = false;
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !hasAnimated) {
+                animateCounters();
+                hasAnimated = true;
+            }
+        });
+    }, { threshold: 0.5 });
+    observer.observe(impactSection);
+
+    document.addEventListener('DOMContentLoaded', () => {
+        typeHeading();
+        renderTimeline();
+        renderTeam();
+        renderImpact();
+    });
+    </script>
+</body>
+</html>

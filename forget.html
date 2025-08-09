@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-blue-50">
+    <div class="min-h-screen flex items-center justify-center px-4">
+        <div class="max-w-md w-full bg-white rounded-lg shadow-lg p-8">
+            <div class="text-center">
+                <h2 class="text-2xl font-bold text-gray-800">Forgot Your Password?</h2>
+                <p class="mt-2 text-sm text-gray-600">No problem. Just enter the email address you've used to sign up with us and we'll send you a reset link.</p>
+            </div>
+            <form id="forgot-password-form" class="mt-8 space-y-6">
+                <div>
+                    <label for="email" class="sr-only">Email address</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required
+                           class="appearance-none rounded-md relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
+                           placeholder="Enter your email address">
+                </div>
+                <div id="message-box" class="hidden text-sm text-center p-3 rounded-md"></div>
+                <div>
+                    <button type="submit"
+                            class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                        Send Password Reset Link
+                    </button>
+                </div>
+            </form>
+            <div class="mt-6 text-center">
+                <a href="login.html" class="font-medium text-sm text-blue-600 hover:text-blue-500">
+                    &larr; Back to Login
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyB_Dm3sWb-C52LkzCfP2Fvq349yP7uvzPA",
+            authDomain: "authentication-da45d.firebaseapp.com",
+            projectId: "authentication-da45d",
+            storageBucket: "authentication-da45d.appspot.com",
+            messagingSenderId: "1002049123229",
+            appId: "1:1002049123229:web:2502bd482a935230583574"
+        };
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const auth = firebase.auth();
+
+        const form = document.getElementById('forgot-password-form');
+        const emailInput = document.getElementById('email');
+        const messageBox = document.getElementById('message-box');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+            messageBox.className = 'hidden text-sm text-center p-3 rounded-md';
+            if (!email) return;
+            if (!auth) {
+                messageBox.textContent = 'Error connecting to service. Please try again later.';
+                messageBox.className = 'block text-sm text-center p-3 rounded-md bg-red-100 text-red-700';
+                return;
+            }
+            auth.sendPasswordResetEmail(email)
+                .then(() => {
+                    messageBox.textContent = 'Success! If an account exists for this email, a password reset link has been sent.';
+                    messageBox.className = 'block text-sm text-center p-3 rounded-md bg-green-100 text-green-700';
+                    form.reset();
+                })
+                .catch(error => {
+                    if (error.code === 'auth/user-not-found') {
+                        messageBox.textContent = 'No account found with this email.';
+                    } else if (error.code === 'auth/invalid-email') {
+                        messageBox.textContent = 'Please enter a valid email address.';
+                    } else {
+                        messageBox.textContent = 'An unexpected error occurred. Please try again.';
+                    }
+                    messageBox.className = 'block text-sm text-center p-3 rounded-md bg-red-100 text-red-700';
+                });
+        });
+    </script>
+</body>
+</html>

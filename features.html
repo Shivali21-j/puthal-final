@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - Puthal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyB_Dm3sWb-C52LkzCfP2Fvq349yP7uvzPA",
+        authDomain: "authentication-da45d.firebaseapp.com",
+        projectId: "authentication-da45d",
+        storageBucket: "authentication-da45d.appspot.com",
+        messagingSenderId: "1002049123229",
+        appId: "1:1002049123229:web:2502bd482a935230583574"
+      };
+      firebase.initializeApp(firebaseConfig);
+    </script>
+    <style>
+        .feature-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            align-items: center;
+            padding: 40px 60px;
+        }
+        .feature-section.reverse {
+            direction: rtl;
+        }
+        .feature-section.reverse > * {
+            direction: ltr;
+        }
+        .feature-image {
+            text-align: center;
+        }
+        .feature-image img {
+            max-width: 100%;
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(17,102,167,0.1);
+        }
+        .feature-list {
+            list-style-position: inside;
+            padding-left: 0;
+        }
+        .feature-list li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .feature-list li::before {
+            content: '✔';
+            color: #1166a7;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 40px 60px;
+            justify-content: center;
+        }
+        .pricing-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 30px;
+            color: #1166a7;
+            box-shadow: 0 2px 8px rgba(17,102,167,0.08);
+            text-align: center;
+            border: 2px solid transparent;
+        }
+        .pricing-card.popular {
+            border-color: #1166a7;
+            transform: scale(1.05);
+        }
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .pricing-card .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+        .pricing-card li {
+            margin-bottom: 0.75rem;
+        }
+
+        @media (max-width: 900px) {
+            .feature-section, .pricing-grid {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">💟puthal</div>
+        <nav>
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="features.html" class="nav-link">Features</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="#" id="authBtn" class="nav-link" style="border:1px solid #1166a7; border-radius:6px; padding:6px 16px;">Login</a>
+        </nav>
+    </header>
+    <main>
+        <section class="here" style="text-align: center; flex-direction: column;">
+             <h1 class="text-4xl font-bold">Powerful Features for Your Mental Wellness Journey</h1>
+             <p class="mt-4 text-lg">Discover comprehensive tools designed to support, track, and improve your mental health.</p>
+        </section>
+
+        <section class="feature-section">
+            <div>
+                <h2 class="text-3xl font-bold mb-4" style="color: #1166a7;">AI-Powered Mood Analytics</h2>
+                <p class="mb-4">Our advanced AI analyzes your mood patterns, triggers, and behavioral trends to provide personalized insights and recommendations tailored specifically to your mental health journey.</p>
+                <ul class="feature-list">
+                    <li>Real-time mood pattern recognition</li>
+                    <li>Personalized trigger identification</li>
+                    <li>Predictive wellness recommendations</li>
+                    <li>Progress tracking with visual analytics</li>
+                </ul>
+            </div>
+            <div class="feature-image">
+                <img src="https://placehold.co/500x300/eaf4fb/1166a7?text=Mood+Analytics" alt="AI Mood Analytics">
+            </div>
+        </section>
+
+        <section class="feature-section reverse" style="background-color: #eaf4fb;">
+            <div>
+                <h2 class="text-3xl font-bold mb-4" style="color: #1166a7;">Professional Therapist Network</h2>
+                <p class="mb-4">Connect with licensed mental health professionals who specialize in your specific needs. Our platform matches you with therapists based on your preferences, location, and therapeutic approaches.</p>
+                <ul class="feature-list">
+                    <li>500+ verified licensed therapists</li>
+                    <li>Smart matching algorithm</li>
+                    <li>Secure video and chat sessions</li>
+                    <li>Insurance integration support</li>
+                </ul>
+            </div>
+            <div class="feature-image">
+                <img src="https://placehold.co/500x300/ffffff/1166a7?text=Therapist+Network" alt="Therapist Network">
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <div>
+                <h2 class="text-3xl font-bold mb-4" style="color: #1166a7;">Personalized Wellness Plans</h2>
+                <p class="mb-4">Receive customized daily and weekly wellness plans that adapt to your progress, preferences, and lifestyle. Each plan includes activities, exercises, and mindfulness practices.</p>
+                <ul class="feature-list">
+                    <li>Customized daily activities</li>
+                    <li>Adaptive plan adjustments</li>
+                    <li>Progress milestone tracking</li>
+                    <li>Integration with calendar apps</li>
+                </ul>
+            </div>
+            <div class="feature-image">
+                <img src="https://placehold.co/500x300/eaf4fb/1166a7?text=Wellness+Plans" alt="Personalized Wellness Plans">
+            </div>
+        </section>
+        
+        <section class="features" style="background-color: #eaf4fb;">
+            <div class="feature">
+                <div class="icon">📝</div>
+                <h3>Journaling & Reflection</h3>
+                <p>Structured journal prompts, gratitude practice, and memory capture.</p>
+            </div>
+            <div class="feature">
+                <div class="icon">🎯</div>
+                <h3>Goal & Habit Tracking</h3>
+                <p>SMART goal creation, habit streak tracking, and progress celebrations.</p>
+            </div>
+            <div class="feature">
+                <div class="icon">🔔</div>
+                <h3>Smart Reminders</h3>
+                <p>Medication reminders, mood check-in notifications, and therapy alerts.</p>
+            </div>
+            <div class="feature">
+                <div class="icon">🔒</div>
+                <h3>Security & Privacy</h3>
+                <p>End-to-end encryption, HIPAA compliance, and data anonymization.</p>
+            </div>
+        </section>
+
+        <section class="py-12">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold" style="color: #1166a7;">Choose Your Plan</h2>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <p class="price">₹0<span class="text-lg font-normal">/month</span></p>
+                    <ul>
+                        <li>Basic mood tracking</li>
+                        <li>Limited meditation content</li>
+                        <li>Community support</li>
+                        <li>Weekly insights</li>
+                    </ul>
+                    <button>Get Started Free</button>
+                </div>
+                <div class="pricing-card popular">
+                    <span class="inline-block bg-blue-600 text-white text-sm px-3 py-1 rounded-full -mt-8 mb-4">Most Popular</span>
+                    <h3>Premium</h3>
+                    <p class="price">₹499<span class="text-lg font-normal">/month</span></p>
+                    <ul>
+                        <li>Advanced AI analytics</li>
+                        <li>Unlimited meditation library</li>
+                        <li>1-on-1 therapist sessions</li>
+                        <li>Personalized wellness plans</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <button>Start Free Trial</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Professional</h3>
+                    <p class="price">₹1999<span class="text-lg font-normal">/month</span></p>
+                    <ul>
+                        <li>Everything in Premium</li>
+                        <li>Weekly therapist sessions</li>
+                        <li>Family account sharing</li>
+                        <li>Custom integrations</li>
+                        <li>Dedicated support manager</li>
+                    </ul>
+                    <button>Contact Sales</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <script>
+    const authBtn = document.getElementById('authBtn');
+    firebase.auth().onAuthStateChanged(function(user) {
+        if (user) {
+            authBtn.textContent = "Logout";
+            authBtn.onclick = function(e) {
+                e.preventDefault();
+                firebase.auth().signOut().then(function() {
+                    location.reload();
+                });
+            };
+        } else {
+            authBtn.textContent = "Login";
+            authBtn.onclick = function(e) {
+                e.preventDefault();
+                window.location.href = "login.html";
+            };
+        }
+    });
+    </script>
+</body>
+</html>
